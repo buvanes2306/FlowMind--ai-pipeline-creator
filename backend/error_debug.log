@@ -1,0 +1,31 @@
+FlowMind Error Debug Log
+Started: 2026-03-18 09:31:27
+======================================================================
+
+09:31:27  INFO      ------------------------------------------------------------
+09:31:27  INFO        Session started — port 8001
+09:31:27  INFO      ------------------------------------------------------------
+09:31:27  INFO      Errors logged to: C:\Users\BHUVANES\Downloads\flowmind\flowmind\backend\error_debug.log
+09:31:29  INFO      [MODEL] Loading: task=sentiment-analysis  model=distilbert-base-uncased-finetuned-sst-2-english
+09:31:29  DEBUG     Starting new HTTPS connection (1): huggingface.co:443
+09:31:30  DEBUG     https://huggingface.co:443 "HEAD /distilbert-base-uncased-finetuned-sst-2-english/resolve/main/config.json HTTP/1.1" 200 0
+09:31:31  INFO      [MODEL] Loaded OK in 1.30s  task=sentiment-analysis
+09:31:31  INFO      [MODEL] Loading: task=summarization  model=sshleifer/distilbart-cnn-6-6
+09:31:31  DEBUG     https://huggingface.co:443 "HEAD /sshleifer/distilbart-cnn-6-6/resolve/main/config.json HTTP/1.1" 307 0
+09:31:31  DEBUG     https://huggingface.co:443 "HEAD /api/resolve-cache/models/sshleifer/distilbart-cnn-6-6/d2fde4ca965ba893255479612e4b801aa6500029/config.json HTTP/1.1" 200 0
+09:31:33  DEBUG     https://huggingface.co:443 "HEAD /sshleifer/distilbart-cnn-6-6/resolve/main/generation_config.json HTTP/1.1" 404 0
+09:31:33  INFO      [MODEL] Loaded OK in 2.81s  task=summarization
+09:31:33  INFO      [MODEL] Loading: task=zero-shot-classification  model=facebook/bart-large-mnli
+09:31:34  DEBUG     https://huggingface.co:443 "HEAD /facebook/bart-large-mnli/resolve/main/config.json HTTP/1.1" 307 0
+09:31:34  DEBUG     https://huggingface.co:443 "HEAD /api/resolve-cache/models/facebook/bart-large-mnli/d7645e127eaf1aefc7862fd59a17a5aa8558b8ce/config.json HTTP/1.1" 200 0
+09:31:37  INFO      [MODEL] Loaded OK in 3.18s  task=zero-shot-classification
+09:31:37  INFO      [APP] main.py imported OK
+09:31:37  INFO      ------------------------------------------------------------
+09:31:37  INFO        Starting server on http://localhost:8001
+09:31:37  INFO      ------------------------------------------------------------
+09:31:37  INFO      Main app runs on  : http://localhost:8000
+09:31:37  INFO      Debug server runs : http://localhost:8001
+09:31:37  INFO      Error log file    : C:\Users\BHUVANES\Downloads\flowmind\flowmind\backend\error_debug.log
+09:31:37  INFO      Open error_debug.log to see all errors
+
+09:31:37  DEBUG     Using proactor: IocpProactor

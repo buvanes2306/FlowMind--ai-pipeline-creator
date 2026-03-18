@@ -1,0 +1,177 @@
+09:12:03  INFO      flowmind.debug  |  ======================================================================
+09:12:03  INFO      flowmind.debug  |  FlowMind Debug Session started — 2026-03-18 09:12:03
+09:12:03  INFO      flowmind.debug  |  Log file: C:\Users\BHUVANES\Downloads\flowmind\flowmind\backend\flowmind_debug.log
+09:12:03  INFO      flowmind.debug  |  ======================================================================
+09:12:10  INFO      flowmind.debug  |  [MODEL LOAD] Loading pipeline: sentiment-analysis  args=()  kwargs={'model': 'distilbert-base-uncased-finetuned-sst-2-english'}
+09:12:10  DEBUG     urllib3.connectionpool  |  Starting new HTTPS connection (1): huggingface.co:443
+09:12:10  DEBUG     urllib3.connectionpool  |  https://huggingface.co:443 "HEAD /distilbert-base-uncased-finetuned-sst-2-english/resolve/main/config.json HTTP/1.1" 200 0
+09:12:11  INFO      flowmind.debug  |  [MODEL LOAD] ✓ Ready in 1.85s
+09:12:11  INFO      flowmind.debug  |  [MODEL LOAD] Loading pipeline: summarization  args=()  kwargs={'model': 'sshleifer/distilbart-cnn-6-6'}
+09:12:12  DEBUG     urllib3.connectionpool  |  https://huggingface.co:443 "HEAD /sshleifer/distilbart-cnn-6-6/resolve/main/config.json HTTP/1.1" 307 0
+09:12:12  DEBUG     urllib3.connectionpool  |  https://huggingface.co:443 "HEAD /api/resolve-cache/models/sshleifer/distilbart-cnn-6-6/d2fde4ca965ba893255479612e4b801aa6500029/config.json HTTP/1.1" 200 0
+09:12:15  DEBUG     urllib3.connectionpool  |  https://huggingface.co:443 "HEAD /sshleifer/distilbart-cnn-6-6/resolve/main/generation_config.json HTTP/1.1" 404 0
+09:12:16  INFO      flowmind.debug  |  [MODEL LOAD] ✓ Ready in 4.16s
+09:12:16  INFO      flowmind.debug  |  [MODEL LOAD] Loading pipeline: zero-shot-classification  args=()  kwargs={'model': 'facebook/bart-large-mnli'}
+09:12:16  DEBUG     urllib3.connectionpool  |  https://huggingface.co:443 "HEAD /facebook/bart-large-mnli/resolve/main/config.json HTTP/1.1" 307 0
+09:12:16  DEBUG     urllib3.connectionpool  |  https://huggingface.co:443 "HEAD /api/resolve-cache/models/facebook/bart-large-mnli/d7645e127eaf1aefc7862fd59a17a5aa8558b8ce/config.json HTTP/1.1" 200 0
+09:13:21  INFO      flowmind.debug  |  ======================================================================
+09:13:21  INFO      flowmind.debug  |  FlowMind Debug Session started — 2026-03-18 09:13:21
+09:13:21  INFO      flowmind.debug  |  Log file: C:\Users\BHUVANES\Downloads\flowmind\flowmind\backend\flowmind_debug.log
+09:13:21  INFO      flowmind.debug  |  ======================================================================
+09:13:26  DEBUG     tensorflow  |  Falling back to TensorFlow client; we recommended you install the Cloud TPU client directly with pip install cloud-tpu-client.
+09:13:26  DEBUG     h5py._conv  |  Creating converter from 7 to 5
+09:13:26  DEBUG     h5py._conv  |  Creating converter from 5 to 7
+09:13:26  DEBUG     h5py._conv  |  Creating converter from 7 to 5
+09:13:26  DEBUG     h5py._conv  |  Creating converter from 5 to 7
+09:13:29  DEBUG     matplotlib  |  matplotlib data path: C:\Users\BHUVANES\AppData\Local\Programs\Python\Python311\Lib\site-packages\matplotlib\mpl-data
+09:13:29  DEBUG     matplotlib  |  CONFIGDIR=C:\Users\BHUVANES\.matplotlib
+09:13:29  DEBUG     matplotlib  |  interactive is False
+09:13:29  DEBUG     matplotlib  |  platform is win32
+09:13:29  DEBUG     matplotlib  |  CACHEDIR=C:\Users\BHUVANES\.matplotlib
+09:13:29  DEBUG     matplotlib.font_manager  |  Using fontManager instance from C:\Users\BHUVANES\.matplotlib\fontlist-v390.json
+09:13:31  INFO      flowmind.debug  |  [MODEL LOAD] Loading pipeline: sentiment-analysis  args=()  kwargs={'model': 'distilbert-base-uncased-finetuned-sst-2-english'}
+09:13:31  DEBUG     urllib3.connectionpool  |  Starting new HTTPS connection (1): huggingface.co:443
+09:13:32  DEBUG     urllib3.connectionpool  |  https://huggingface.co:443 "HEAD /distilbert-base-uncased-finetuned-sst-2-english/resolve/main/config.json HTTP/1.1" 200 0
+09:13:33  INFO      flowmind.debug  |  [MODEL LOAD] OK Ready in 1.39s
+09:13:33  INFO      flowmind.debug  |  [MODEL LOAD] Loading pipeline: summarization  args=()  kwargs={'model': 'sshleifer/distilbart-cnn-6-6'}
+09:13:33  DEBUG     urllib3.connectionpool  |  https://huggingface.co:443 "HEAD /sshleifer/distilbart-cnn-6-6/resolve/main/config.json HTTP/1.1" 307 0
+09:13:33  DEBUG     urllib3.connectionpool  |  https://huggingface.co:443 "HEAD /api/resolve-cache/models/sshleifer/distilbart-cnn-6-6/d2fde4ca965ba893255479612e4b801aa6500029/config.json HTTP/1.1" 200 0
+09:13:36  DEBUG     urllib3.connectionpool  |  https://huggingface.co:443 "HEAD /sshleifer/distilbart-cnn-6-6/resolve/main/generation_config.json HTTP/1.1" 404 0
+09:13:36  INFO      flowmind.debug  |  [MODEL LOAD] OK Ready in 3.16s
+09:13:36  INFO      flowmind.debug  |  [MODEL LOAD] Loading pipeline: zero-shot-classification  args=()  kwargs={'model': 'facebook/bart-large-mnli'}
+09:13:36  DEBUG     urllib3.connectionpool  |  https://huggingface.co:443 "HEAD /facebook/bart-large-mnli/resolve/main/config.json HTTP/1.1" 307 0
+09:13:36  DEBUG     urllib3.connectionpool  |  https://huggingface.co:443 "HEAD /api/resolve-cache/models/facebook/bart-large-mnli/d7645e127eaf1aefc7862fd59a17a5aa8558b8ce/config.json HTTP/1.1" 200 0
+09:17:37  INFO      flowmind.debug  |  ======================================================================
+09:17:37  INFO      flowmind.debug  |  FlowMind Debug Session started — 2026-03-18 09:17:37
+09:17:37  INFO      flowmind.debug  |  Log file: C:\Users\BHUVANES\Downloads\flowmind\flowmind\backend\flowmind_debug.log
+09:17:37  INFO      flowmind.debug  |  ======================================================================
+09:17:41  DEBUG     tensorflow  |  Falling back to TensorFlow client; we recommended you install the Cloud TPU client directly with pip install cloud-tpu-client.
+09:17:41  DEBUG     h5py._conv  |  Creating converter from 7 to 5
+09:17:41  DEBUG     h5py._conv  |  Creating converter from 5 to 7
+09:17:41  DEBUG     h5py._conv  |  Creating converter from 7 to 5
+09:17:41  DEBUG     h5py._conv  |  Creating converter from 5 to 7
+09:17:44  DEBUG     matplotlib  |  matplotlib data path: C:\Users\BHUVANES\AppData\Local\Programs\Python\Python311\Lib\site-packages\matplotlib\mpl-data
+09:17:44  DEBUG     matplotlib  |  CONFIGDIR=C:\Users\BHUVANES\.matplotlib
+09:17:44  DEBUG     matplotlib  |  interactive is False
+09:17:44  DEBUG     matplotlib  |  platform is win32
+09:17:44  DEBUG     matplotlib  |  CACHEDIR=C:\Users\BHUVANES\.matplotlib
+09:17:44  DEBUG     matplotlib.font_manager  |  Using fontManager instance from C:\Users\BHUVANES\.matplotlib\fontlist-v390.json
+09:17:46  INFO      flowmind.debug  |  [MODEL LOAD] Loading pipeline: sentiment-analysis  args=()  kwargs={'model': 'distilbert-base-uncased-finetuned-sst-2-english'}
+09:17:46  DEBUG     urllib3.connectionpool  |  Starting new HTTPS connection (1): huggingface.co:443
+09:17:47  DEBUG     urllib3.connectionpool  |  https://huggingface.co:443 "HEAD /distilbert-base-uncased-finetuned-sst-2-english/resolve/main/config.json HTTP/1.1" 200 0
+09:17:48  INFO      flowmind.debug  |  [MODEL LOAD] OK Ready in 1.30s
+09:17:48  INFO      flowmind.debug  |  [MODEL LOAD] Loading pipeline: summarization  args=()  kwargs={'model': 'sshleifer/distilbart-cnn-6-6'}
+09:17:48  DEBUG     urllib3.connectionpool  |  https://huggingface.co:443 "HEAD /sshleifer/distilbart-cnn-6-6/resolve/main/config.json HTTP/1.1" 307 0
+09:17:48  DEBUG     urllib3.connectionpool  |  https://huggingface.co:443 "HEAD /api/resolve-cache/models/sshleifer/distilbart-cnn-6-6/d2fde4ca965ba893255479612e4b801aa6500029/config.json HTTP/1.1" 200 0
+09:17:50  DEBUG     urllib3.connectionpool  |  https://huggingface.co:443 "HEAD /sshleifer/distilbart-cnn-6-6/resolve/main/generation_config.json HTTP/1.1" 404 0
+09:17:50  INFO      flowmind.debug  |  [MODEL LOAD] OK Ready in 2.65s
+09:17:50  INFO      flowmind.debug  |  [MODEL LOAD] Loading pipeline: zero-shot-classification  args=()  kwargs={'model': 'facebook/bart-large-mnli'}
+09:17:51  DEBUG     urllib3.connectionpool  |  https://huggingface.co:443 "HEAD /facebook/bart-large-mnli/resolve/main/config.json HTTP/1.1" 307 0
+09:17:51  DEBUG     urllib3.connectionpool  |  https://huggingface.co:443 "HEAD /api/resolve-cache/models/facebook/bart-large-mnli/d7645e127eaf1aefc7862fd59a17a5aa8558b8ce/config.json HTTP/1.1" 200 0
+09:17:54  INFO      flowmind.debug  |  [MODEL LOAD] OK Ready in 3.58s
+09:17:54  INFO      flowmind.debug  |  Starting uvicorn on http://localhost:8000
+09:17:54  INFO      flowmind.debug  |  Press Ctrl+C to stop
+
+09:17:54  DEBUG     asyncio  |  Using proactor: IocpProactor
+09:21:46  INFO      flowmind.debug  |  ──────────────────────────────────────────────────────
+09:21:46  INFO      flowmind.debug  |  REQUEST  GET /favicon.ico
+09:21:46  ERROR     flowmind.debug  |  RESPONSE 404  (0.01s)
+09:23:21  INFO      flowmind.debug  |  ──────────────────────────────────────────────────────
+09:23:21  INFO      flowmind.debug  |  REQUEST  GET /docs
+09:23:21  INFO      flowmind.debug  |  RESPONSE 200  (0.00s)
+09:23:21  INFO      flowmind.debug  |  ──────────────────────────────────────────────────────
+09:23:21  INFO      flowmind.debug  |  REQUEST  GET /openapi.json
+09:23:21  INFO      flowmind.debug  |  RESPONSE 200  (0.06s)
+09:23:25  INFO      flowmind.debug  |  ──────────────────────────────────────────────────────
+09:23:25  INFO      flowmind.debug  |  REQUEST  GET /.well-known/appspecific/com.chrome.devtools.json
+09:23:25  ERROR     flowmind.debug  |  RESPONSE 404  (0.00s)
+09:23:45  INFO      flowmind.debug  |  ──────────────────────────────────────────────────────
+09:23:45  INFO      flowmind.debug  |  REQUEST  OPTIONS /api/run-agent
+09:23:45  INFO      flowmind.debug  |  RESPONSE 200  (0.00s)
+09:23:45  INFO      flowmind.debug  |  ──────────────────────────────────────────────────────
+09:23:45  INFO      flowmind.debug  |  REQUEST  POST /api/run-agent
+09:23:45  INFO      flowmind.debug  |  BODY     {
+  "prompt": "You are a data ingestion agent. Clean and structure the input text for downstream processing. Remove special characters, normalize whitespace, and out\u2026",
+  "context": "I ordered a laptop from your website last week and the delivery was supposed to arrive in 2-3 days. It's been 7 days and I still haven't received it. \u2026",
+  "original_input": "I ordered a laptop from your website last week and the delivery was supposed to arrive in 2-3 days. It's been 7 days and I still haven't received it. \u2026",
+  "agent_type": "input",
+  "max_tokens": 400,
+  "temperature": 0.4
+}
+09:23:45  INFO      flowmind  |  run-agent type=input text_len=447
+09:23:45  INFO      flowmind.debug  |  [SUMMARIZATION] INPUT  (447 chars): I ordered a laptop from your website last week and the delivery was supposed to arrive in 2-3 days. It's been 7 days and…
+09:23:45  DEBUG     flowmind.debug  |  [SUMMARIZATION] KWARGS: {'max_length': 40, 'min_length': 20, 'do_sample': False}
+09:23:50  INFO      flowmind.debug  |  [SUMMARIZATION] OUTPUT (5.16s): [{'summary_text': " The tracking page shows no updates since 3 days ago . I've called customer service twice but was put on hold for over 40 minutes each time . I'm considering canceling my account if
+09:23:50  INFO      flowmind.debug  |  RESPONSE 200  (5.19s)
+09:23:50  INFO      flowmind.debug  |  ──────────────────────────────────────────────────────
+09:23:50  INFO      flowmind.debug  |  REQUEST  POST /api/run-agent
+09:23:50  INFO      flowmind.debug  |  BODY     {
+  "prompt": "You are a text preprocessing agent. Normalize the input: fix grammar, remove noise, extract key sentences, and output clean structured text suitable f\u2026",
+  "context": " The tracking page shows no updates since 3 days ago . I've called customer service twice but was put on hold for over 40 minutes each time . I'm cons\u2026",
+  "original_input": "I ordered a laptop from your website last week and the delivery was supposed to arrive in 2-3 days. It's been 7 days and I still haven't received it. \u2026",
+  "agent_type": "preproc",
+  "max_tokens": 400,
+  "temperature": 0.4
+}
+09:23:50  INFO      flowmind  |  run-agent type=preproc text_len=180
+09:23:50  INFO      flowmind.debug  |  [SUMMARIZATION] INPUT  (180 chars): The tracking page shows no updates since 3 days ago . I've called customer service twice but was put on hold for over 40…
+09:23:50  DEBUG     flowmind.debug  |  [SUMMARIZATION] KWARGS: {'max_length': 30, 'min_length': 10, 'do_sample': False}
+09:23:54  INFO      flowmind.debug  |  [SUMMARIZATION] OUTPUT (3.23s): [{'summary_text': " The tracking page shows no updates since 3 days ago . I've called customer service twice but was put on hold for over 40 minutes each"}]
+09:23:54  INFO      flowmind.debug  |  RESPONSE 200  (3.24s)
+09:23:54  INFO      flowmind.debug  |  ──────────────────────────────────────────────────────
+09:23:54  INFO      flowmind.debug  |  REQUEST  POST /api/run-agent
+09:23:54  INFO      flowmind.debug  |  BODY     {
+  "prompt": "You are a sentiment analysis agent. Analyze the text and respond ONLY in this exact JSON format with no extra text:\n{\"sentiment\":\"Positive/Negative/Ne\u2026",
+  "context": " The tracking page shows no updates since 3 days ago . I've called customer service twice but was put on hold for over 40 minutes each",
+  "original_input": "I ordered a laptop from your website last week and the delivery was supposed to arrive in 2-3 days. It's been 7 days and I still haven't received it. \u2026",
+  "agent_type": "sentiment",
+  "max_tokens": 400,
+  "temperature": 0.4
+}
+09:23:54  INFO      flowmind  |  run-agent type=sentiment text_len=133
+09:23:54  INFO      flowmind.debug  |  [SENTIMENT-ANALYSIS] INPUT  (133 chars): The tracking page shows no updates since 3 days ago . I've called customer service twice but was put on hold for over 40…
+09:23:54  DEBUG     flowmind.debug  |  [SENTIMENT-ANALYSIS] KWARGS: {}
+09:23:55  ERROR     flowmind.debug  |  [SENTIMENT-ANALYSIS] ERROR after 1.39s: Numpy is not available
+09:23:55  ERROR     flowmind.debug  |  Traceback (most recent call last):
+  File "c:\Users\BHUVANES\Downloads\flowmind\flowmind\backend\debug.py", line 70, in __call__
+    result = pipe(text, **kw)
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\BHUVANES\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\pipelines\text_classification.py", line 156, in __call__
+    result = super().__call__(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BHUVANES\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\pipelines\base.py", line 1140, in __call__
+    return self.run_single(inputs, preprocess_params, forward_params, postprocess_params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BHUVANES\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\pipelines\base.py", line 1148, in run_single
+    outputs = self.postprocess(model_outputs, **postprocess_params)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BHUVANES\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\pipelines\text_classification.py", line 205, in postprocess
+    outputs = outputs.numpy()
+              ^^^^^^^^^^^^^^^
+RuntimeError: Numpy is not available
+
+09:23:55  ERROR     flowmind  |  run-agent error: Numpy is not available
+Traceback (most recent call last):
+  File "c:\Users\BHUVANES\Downloads\flowmind\flowmind\backend\main.py", line 110, in run_agent
+    result = _run_hf(req.agent_type, text)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\BHUVANES\Downloads\flowmind\flowmind\backend\main.py", line 38, in _run_hf
+    r = _sentiment(text[:512])[0]
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\BHUVANES\Downloads\flowmind\flowmind\backend\debug.py", line 70, in __call__
+    result = pipe(text, **kw)
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\BHUVANES\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\pipelines\text_classification.py", line 156, in __call__
+    result = super().__call__(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BHUVANES\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\pipelines\base.py", line 1140, in __call__
+    return self.run_single(inputs, preprocess_params, forward_params, postprocess_params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BHUVANES\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\pipelines\base.py", line 1148, in run_single
+    outputs = self.postprocess(model_outputs, **postprocess_params)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BHUVANES\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\pipelines\text_classification.py", line 205, in postprocess
+    outputs = outputs.numpy()
+              ^^^^^^^^^^^^^^^
+RuntimeError: Numpy is not available
+09:23:55  ERROR     flowmind.debug  |  RESPONSE 500  (1.40s)

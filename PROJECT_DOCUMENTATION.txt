@@ -1,0 +1,571 @@
+================================================================================
+                        FLOWMIND — FULL PROJECT DOCUMENTATION
+================================================================================
+Version   : 3.0.0
+Stack     : React (Vite) + FastAPI + HuggingFace Transformers
+Mode      : 100% Local / Offline — No paid API keys required
+Author    : FlowMind Team
+================================================================================
+
+
+────────────────────────────────────────────────────────────────────────────────
+1. WHAT IS FLOWMIND?
+────────────────────────────────────────────────────────────────────────────────
+
+FlowMind is a visual, no-code AI pipeline builder that lets users design,
+configure, and run multi-agent AI workflows entirely in the browser — without
+writing a single line of code and without any cloud API costs.
+
+Users drag AI agents onto a canvas, connect them with arrows to define the
+processing order, configure each agent's behavior using plain English prompts,
+and then run the pipeline on either typed text or uploaded data files (CSV,
+Excel, JSON).
+
+Think of it as a "visual programming environment for AI" — similar in concept
+to tools like n8n or LangFlow, but purpose-built for NLP analysis tasks and
+running fully offline using free HuggingFace models.
+
+
+────────────────────────────────────────────────────────────────────────────────
+2. CORE ARCHITECTURE
+────────────────────────────────────────────────────────────────────────────────
+
+FRONTEND  →  React 18 + Vite
+              - Visual canvas (drag-and-drop node editor)
+              - Real-time pipeline execution UI
+              - Config panel for editing agent prompts
+              - File upload + result download
+
+BACKEND   →  FastAPI (Python)
+              - REST API serving the pipeline execution
+              - Loads and runs HuggingFace models locally
+              - Processes both single text and bulk file inputs
+              - Returns structured JSON results to the frontend
+
+AI MODELS →  HuggingFace Transformers (all free, run locally)
+              - distilbert-base-uncased-finetuned-sst-2-english  → Sentiment
+              - facebook/bart-large-mnli                         → Classification
+              - Extractive summarization (pure Python, no model needed)
+
+COMMUNICATION → HTTP REST (fetch API from React to FastAPI on localhost:8000)
+
+
+────────────────────────────────────────────────────────────────────────────────
+3. TECH STACK DETAILS
+────────────────────────────────────────────────────────────────────────────────
+
+FRONTEND
+  - React 18 with Hooks (useState, useRef, useEffect, useCallback)
+  - Vite (build tool + dev server)
+  - Pure CSS (no Tailwind, no UI library — fully custom dark theme)
+  - Fonts: Syne (UI), JetBrains Mono (code/output)
+
+BACKEND
+  - FastAPI 0.115.0
+  - Uvicorn (ASGI server)
+  - Transformers >= 5.3.0 (HuggingFace)
+  - PyTorch >= 2.10.0 (CPU build)
+  - Pandas + OpenPyXL (file processing)
+  - NumPy >= 2.3.0
+  - SciPy >= 1.13.0
+  - Pydantic 2.9.2 (request validation)
+  - Python-dotenv (environment config)
+
+PYTHON VERSION: 3.11 (system Python — NOT venv)
+START COMMAND : py -3.11 -m uvicorn main:app --reload --port 8000
+
+
+────────────────────────────────────────────────────────────────────────────────
+4. AGENT TYPES (The Building Blocks)
+────────────────────────────────────────────────────────────────────────────────
+
+FlowMind has 8 agent types. Each agent is a processing node that takes input,
+applies AI logic, and passes output to the next connected agent.
+
+┌─────────────┬───────┬──────────────────────────────────────────────────────┐
+│ Agent       │ Badge │ What it does                                         │
+├─────────────┼───────┼──────────────────────────────────────────────────────┤
+│ Input       │ IN    │ Entry point. Accepts raw text or file data.          │
+│ Preprocess  │ PRE   │ Cleans text: removes noise, normalizes whitespace,   │
+│             │       │ trims to 300 chars for downstream efficiency.        │
+│ Sentiment   │ NLP   │ Runs DistilBERT to detect Positive/Negative/Neutral  │
+│             │       │ with a confidence score (0–100%).                    │
+│ Summary     │ LLM   │ Extracts 2–3 key sentences from the text.           │
+│             │       │ Supports bullet-point or single-sentence mode via    │
+│             │       │ prompt keywords.                                     │
+│ Keywords    │ NLP   │ Uses BART zero-shot to classify text into one of     │
+│             │       │ 7 categories and extract topic keywords.             │
+│ Classifier  │ ML    │ Same as Keywords but returns full JSON with          │
+│             │       │ category, confidence, subcategory, and tags.         │
+│ Decision    │ AI    │ Context-grounded decision engine. Generates          │
+│             │       │ ACTION, REASON, PRIORITY, TIMEFRAME based on        │
+│             │       │ category + sentiment + actual user text.             │
+│ Output      │ OUT   │ Formats a final structured report combining all      │
+│             │       │ previous agent results into one readable output.     │
+└─────────────┴───────┴──────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────
+5. KEY FEATURES
+────────────────────────────────────────────────────────────────────────────────
+
+5.1  VISUAL PIPELINE BUILDER (Canvas)
+─────────────────────────────────────
+- Drag agents from the left sidebar onto the canvas
+- Connect agents by dragging from the output port (right dot) to the input
+  port (left dot) of another agent — creates a directed arrow
+- Click an arrow to delete it
+- Click a node to select it (shows config in right panel)
+- Click the ✕ button on a node to delete it
+- Nodes show real-time status: idle → running (spinner) → done (green) / error
+
+5.2  ZOOM & PAN CANVAS
+───────────────────────
+- Scroll wheel → zoom in/out (zooms toward cursor position)
+- Space + drag → pan the canvas
+- Middle mouse button + drag → pan the canvas
+- + / − buttons (bottom-right) → zoom controls
+- ⊙ button → reset to 100% zoom at origin
+- Zoom range: 20% to 250%
+- All node dragging and edge drawing works correctly at any zoom level
+
+5.3  RESIZABLE PANELS
+──────────────────────
+- Hover the right edge of the left sidebar → cursor becomes col-resize
+  Drag to resize sidebar between 140px and 400px wide
+- Hover the left edge of the right panel → cursor becomes col-resize
+  Drag to resize right panel between 200px and 500px wide
+- Resize handle glows purple on hover for visual feedback
+
+5.4  PROMPT-DRIVEN AGENT BEHAVIOR
+───────────────────────────────────
+- Every agent has an editable system prompt in the Config tab
+- The Decision agent reads the OUTPUT FORMAT block from the prompt to
+  determine which fields to include in its output
+- Supports both structured prompts (FIELD: [value]) and free-form natural
+  language prompts ("tell me what to do and why")
+- Section headers like STRICT RULES: and CONTEXT UNDERSTANDING: are
+  correctly ignored — only the OUTPUT FORMAT block is parsed for fields
+- Intent inference: if no OUTPUT FORMAT block exists, the system scans
+  the prompt for keywords (action, reason, priority, timeline, etc.) and
+  infers which fields to output
+
+5.5  CONTEXT-GROUNDED DECISION ENGINE
+───────────────────────────────────────
+The Decision agent generates specific, real-world actions by:
+
+  Step 1 — Rule matching on actual user text (highest priority)
+    - "laptop", "overheating" → "Schedule laptop diagnostic at service center"
+    - "refund", "overcharged" → "Initiate refund through billing department"
+    - "login", "locked"       → "Reset account credentials via secure auth"
+    - "bug", "not working"    → "Log in tracker, assign to dev team for hotfix"
+    - 11 keyword rule sets covering hardware, billing, auth, delivery, etc.
+
+  Step 2 — Prompt context hints (if no rule matched)
+    - Reads CONTEXT UNDERSTANDING section of the prompt for hints
+    - "repair/replacement" → service appointment action
+    - "refund/compensation" → billing resolution action
+    - "technical/troubleshoot" → technical support action
+
+  Step 3 — Category-aware defaults (always non-generic)
+    - Complaint       → "Escalate to senior support, offer resolution within SLA"
+    - Technical Issue → "Assign engineer to diagnose and fix"
+    - Billing         → "Review records, issue correction or refund"
+    - Bug Report      → "Log in tracker, assign for hotfix"
+    - Feature Request → "Add to backlog, notify requester of timeline"
+    - Praise          → "Forward to team, log for reporting"
+    - General Inquiry → "Respond with details within 1 business day"
+
+5.6  SELF-HEALING AI (Auto-Correction)
+────────────────────────────────────────
+When the classifier returns low confidence (< 35%):
+  1. Logs the low-confidence result
+  2. Retries with 5 broader fallback labels: Issue, Request, Feedback,
+     Positive, Negative
+  3. Maps the broad result back to a proper category
+     (e.g. Negative → Complaint, Issue → Technical Issue)
+  4. Marks the result as "auto-corrected"
+  5. Frontend shows a purple "🔁 auto-corrected" badge on the result card
+
+5.7  CONFIDENCE-BASED DECISION SYSTEM
+───────────────────────────────────────
+Every classification result is assigned a confidence tier:
+
+  HIGH      (≥ 75%) → Green badge  — Trust fully, High priority
+  MEDIUM    (≥ 50%) → Amber badge  — Acceptable, Medium priority
+  LOW       (≥ 35%) → Red badge    — Weak signal, Low priority
+  UNCERTAIN (< 35%) → Grey badge   — Triggers self-healing
+
+The tier affects:
+  - PRIORITY field in Decision output (High/Medium/Low)
+  - TIMEFRAME (Within 24 hours / 48 hours / 3 days)
+  - CORRECTNESS field (yes if ≥ MEDIUM, no otherwise)
+  - Whether self-healing is triggered
+
+5.8  TEXT MODE (Single Input)
+──────────────────────────────
+- Paste any text into the input box in the Output tab
+- Click Run Pipeline in the top bar
+- Each agent runs sequentially, passing output to the next
+- Results appear as cards in the right panel with color-coded agent labels
+- Supports 3 built-in sample texts: customer feedback, code review, news article
+- Batch Mode: enable checkbox to run each line of input separately
+
+5.9  FILE MODE (Bulk Processing)
+──────────────────────────────────
+- Toggle to File Mode in the Output tab
+- Upload a CSV, Excel (.xlsx/.xls), or JSON file
+- System auto-detects the text column (checks for: text, comment, feedback,
+  review, message, description, content, body — falls back to longest string col)
+- Shows a preview of the first 5 rows
+- Click Run Pipeline → processes every row through the full agent pipeline
+- Adds new columns to the data:
+    Preprocessed_Text, Sentiment, Sentiment_Score_%, Summary,
+    Category, Category_Confidence_%, Confidence_Tier, Auto_Corrected,
+    Decision, Final_Report
+- Download results as CSV or Excel
+
+5.10  PRESET PIPELINES
+───────────────────────
+4 ready-to-use pipeline templates:
+
+  Customer Feedback  → Input → Preprocess → Sentiment → Summary → Decision
+  Research Pipeline  → Input → Preprocess → Keywords → Summary → Output
+  Code Review        → Input → Classify → Summary → Decision → Output
+  Fake News Detector → Input → Preprocess → Classify → Sentiment → Decision
+
+5.11  PIPELINE EXPORT
+──────────────────────
+- Click Export in the top bar to download the current pipeline as a .flow.json
+- Saves node positions, types, and all custom prompts
+- Can be used to share or restore pipelines
+
+5.12  REAL-TIME LOGS
+─────────────────────
+- Logs tab shows a timestamped activity feed
+- Every action is logged: node added, edge connected, agent running,
+  agent complete (with confidence tier), auto-corrections, errors
+- Auto-scrolls to latest entry
+
+5.13  CONFIG TAB
+─────────────────
+- Click any node on the canvas → Config tab shows its settings
+- Edit the system prompt in the textarea
+- Click Save Prompt → backend uses the new prompt immediately
+- Pipeline settings: max tokens slider (100–1000), temperature slider (0–1)
+
+
+────────────────────────────────────────────────────────────────────────────────
+6. API ENDPOINTS
+────────────────────────────────────────────────────────────────────────────────
+
+GET  /                        → Health check, version info
+GET  /health                  → Simple status check
+GET  /api/agent-types         → List of all available agent types
+
+POST /api/run-agent           → Run a single agent on text input
+     Body: { prompt, context, original_input, agent_type, max_tokens, temperature }
+     Returns: { result, confidence, confidence_tier, healed, model }
+
+POST /api/run-pipeline        → Run full pipeline on text (sequential)
+     Body: { nodes, edges, input_text, max_tokens, temperature }
+     Returns: { results[], total_tokens, final_output }
+
+POST /api/upload-file         → Upload CSV/Excel/JSON file
+     Body: multipart/form-data with file
+     Returns: { rows, columns, text_column, preview, filename }
+
+POST /api/run-pipeline-file   → Run pipeline on uploaded file (bulk)
+     Body: { nodes[{id, typeId, prompt}], edges, input_text }
+     Returns: { rows_processed, new_columns, preview, message }
+
+GET  /api/download-result     → Download processed file
+     Query: fmt=csv or fmt=excel
+     Returns: file stream with Content-Disposition header
+
+
+────────────────────────────────────────────────────────────────────────────────
+7. USE CASES
+────────────────────────────────────────────────────────────────────────────────
+
+7.1  CUSTOMER SUPPORT AUTOMATION
+──────────────────────────────────
+Problem: Support teams receive hundreds of tickets daily and need to
+         prioritize and route them quickly.
+
+FlowMind Solution:
+  - Upload a CSV of customer tickets
+  - Pipeline: Preprocess → Sentiment → Classify → Decision
+  - Output: Each ticket gets Sentiment score, Category (Complaint/Billing/
+    Technical), and a specific ACTION with PRIORITY and TIMEFRAME
+  - Download the enriched Excel file and import into your ticketing system
+
+Example Output for "My laptop keeps overheating and shutting down":
+  ACTION   : Schedule a laptop/device diagnostic at an authorized service center
+  REASON   : Complaint detected with 92% confidence [HIGH]; sentiment Negative
+  PRIORITY : High
+  TIMEFRAME: Within 24 hours
+
+7.2  PRODUCT FEEDBACK ANALYSIS
+────────────────────────────────
+Problem: Product teams collect user feedback from surveys, app reviews,
+         and support emails but struggle to extract actionable insights.
+
+FlowMind Solution:
+  - Upload feedback CSV (hundreds or thousands of rows)
+  - Pipeline: Preprocess → Sentiment → Summary → Keywords → Output
+  - Output: Sentiment distribution, key themes, summarized feedback per row
+  - Identify which features users love vs. hate at scale
+
+7.3  CONTENT MODERATION
+────────────────────────
+Problem: Platforms need to flag harmful, negative, or off-topic content.
+
+FlowMind Solution:
+  - Pipeline: Input → Sentiment → Classify → Decision
+  - Negative sentiment + Complaint/Bug category → flag for review
+  - Confidence tier shows how certain the classification is
+  - Self-healing ensures even ambiguous content gets a reasonable label
+
+7.4  NEWS / ARTICLE ANALYSIS
+──────────────────────────────
+Problem: Researchers and journalists need to quickly assess the tone,
+         category, and credibility signals of large volumes of articles.
+
+FlowMind Solution:
+  - Use the Fake News Detector preset
+  - Pipeline: Preprocess → Classify → Sentiment → Decision
+  - Detects sensationalist language, negative framing, and unusual categories
+  - Decision agent flags articles that need fact-checking
+
+7.5  CODE REVIEW ASSISTANCE
+─────────────────────────────
+Problem: Development teams want automated first-pass code review to
+         categorize issues before human review.
+
+FlowMind Solution:
+  - Use the Code Review preset
+  - Pipeline: Input → Classify → Summary → Decision → Output
+  - Classifies code issues (Bug Report, Feature Request, Technical Issue)
+  - Summarizes the problem and suggests a concrete action
+
+7.6  HR / EMPLOYEE FEEDBACK
+─────────────────────────────
+Problem: HR teams collect employee satisfaction surveys and need to
+         identify urgent issues quickly.
+
+FlowMind Solution:
+  - Upload survey responses as CSV
+  - Pipeline: Preprocess → Sentiment → Classify → Decision
+  - Negative sentiment + Complaint → High priority action
+  - Positive sentiment + Praise → Forward to management for recognition
+
+7.7  RESEARCH PAPER SUMMARIZATION
+───────────────────────────────────
+Problem: Researchers need to quickly extract key points from large
+         volumes of academic text.
+
+FlowMind Solution:
+  - Use the Research Pipeline preset
+  - Pipeline: Preprocess → Keywords → Summary → Output
+  - Extracts key topics and produces a concise 2–3 sentence summary
+  - Works on abstracts, paragraphs, or full sections
+
+
+────────────────────────────────────────────────────────────────────────────────
+8. FRONTEND COMPONENT STRUCTURE
+────────────────────────────────────────────────────────────────────────────────
+
+App.jsx
+  ├── TopBar.jsx          → Logo, pipeline name, Run/Clear/Export buttons, status
+  ├── Sidebar.jsx         → Agent pills (draggable), preset buttons, stats
+  ├── Canvas.jsx          → Main drag-drop area, zoom/pan, SVG edge rendering
+  │     └── AgentNode.jsx → Individual node card with ports, status, output preview
+  └── RightPanel.jsx      → Tabbed panel (Output / Config / Logs)
+        ├── Output tab    → Text/File mode toggle, input box, results cards
+        ├── Config tab    → Selected node prompt editor, pipeline settings
+        └── Logs tab      → Timestamped activity feed
+
+Data files:
+  agents.js   → Agent type definitions (id, name, icon, color, badge, defaultPrompt)
+  presets.js  → Preset pipeline definitions + sample input texts
+
+
+────────────────────────────────────────────────────────────────────────────────
+9. BACKEND FUNCTION REFERENCE
+────────────────────────────────────────────────────────────────────────────────
+
+MODEL FUNCTIONS
+  _sentiment_on(text)           → (label, score%) using DistilBERT
+  _classify_on(text)            → (category, score%) using BART zero-shot
+  _classify_with_healing(text)  → (category, score%, was_healed) with self-heal
+
+CONFIDENCE SYSTEM
+  _confidence_tier(conf)        → "HIGH" / "MEDIUM" / "LOW" / "UNCERTAIN"
+  Thresholds: HIGH≥75, MEDIUM≥50, LOW≥35, UNCERTAIN<35
+
+TEXT PROCESSING
+  _preprocess(text)             → Normalize whitespace, trim to 300 chars
+  _summarize(text)              → Extract first 2 sentences
+  _apply_prompt_to_summary(prompt, text) → Bullet/single/default based on prompt
+
+DECISION ENGINE
+  _parse_prompt_fields(prompt)  → Extract fields from OUTPUT FORMAT block only
+  _infer_fields_from_intent(prompt) → Keyword-based field inference for free-form
+  _rule_action(user_text, cat)  → Keyword match on actual text → specific action
+  _build_action(text, prompt, cat, sent) → 3-layer: rule → prompt hint → default
+  _apply_prompt_to_decision(prompt, cat, conf, sent, user_text, healed)
+                                → Full decision output string
+
+FILE PROCESSING
+  _detect_text_column(df)       → Auto-detect text column in uploaded file
+  _process_df(df, nodes)        → Apply full pipeline to every row of a DataFrame
+
+
+────────────────────────────────────────────────────────────────────────────────
+10. HOW TO RUN THE PROJECT
+────────────────────────────────────────────────────────────────────────────────
+
+BACKEND
+  cd flowmind/backend
+  py -3.11 -m uvicorn main:app --reload --port 8000
+
+  First run will download HuggingFace models (~500MB total, cached after that)
+  Models cached at: C:\Users\<user>\.cache\huggingface\
+
+FRONTEND
+  cd flowmind/frontend
+  npm install
+  npm run dev
+  Open: http://localhost:5173
+
+QUICK START (Windows)
+  Double-click start.bat in the project root
+
+DEPENDENCIES (backend)
+  py -3.11 -m pip install -r requirements.txt
+
+IMPORTANT: Always use py -3.11 (system Python), NOT the venv.
+           The venv has incompatible package versions.
+
+
+────────────────────────────────────────────────────────────────────────────────
+11. DESIGN DECISIONS & TECHNICAL NOTES
+────────────────────────────────────────────────────────────────────────────────
+
+WHY HUGGINGFACE INSTEAD OF OPENAI/CLAUDE?
+  - Zero cost — no API keys, no rate limits, no monthly bills
+  - Works fully offline — no internet required after model download
+  - Models are cached locally after first download
+  - Transformers 5.x is used (note: "summarization" pipeline removed in 5.x,
+    replaced with custom extractive summarization)
+
+WHY SEPARATE INSTRUCTION PROMPT FROM OUTPUT SCHEMA?
+  - Mixing instructions and output format in one prompt causes "prompt leakage"
+    where section headers (STRICT RULES:, CONTEXT UNDERSTANDING:) get parsed
+    as output fields and appear as "N/A" in results
+  - Solution: _parse_prompt_fields() only reads inside the OUTPUT FORMAT block
+  - This is the same pattern used in production LLM systems
+
+WHY RULE-BASED ACTION MATCHING?
+  - Pure LLM classification gives generic outputs ("Address the Complaint issue")
+  - Keyword rules on actual user text give specific outputs
+    ("Schedule laptop diagnostic at authorized service center")
+  - Hybrid approach: rules first, LLM classification second, category default third
+  - This is called "rule + LLM hybrid" — used in production AI systems
+
+WHY CANVAS USES WORLD-SPACE COORDINATES?
+  - All node positions (x, y) are stored in "world space" (canvas coordinates)
+  - The entire canvas is wrapped in a div with CSS transform: translate+scale
+  - Port positions are computed by reading DOM getBoundingClientRect() and
+    converting back to world space using the inverse transform
+  - This ensures edges always connect correctly at any zoom/pan level
+
+SELF-HEALING DESIGN
+  - Low confidence (< 35%) means the model is essentially guessing
+  - Retrying with broader labels (5 instead of 7) reduces the decision space
+    and typically yields higher confidence on the retry
+  - The healed flag is surfaced in the UI so users know the result was corrected
+
+
+────────────────────────────────────────────────────────────────────────────────
+12. LIMITATIONS & KNOWN CONSTRAINTS
+────────────────────────────────────────────────────────────────────────────────
+
+- Models run on CPU only (no GPU acceleration) — processing is slower than
+  cloud APIs, especially for large files (100+ rows may take several minutes)
+- Summarization is extractive (picks existing sentences), not abstractive
+  (cannot generate new sentences like GPT-4)
+- Classification is limited to 7 predefined categories — custom categories
+  require modifying the CATEGORIES list in main.py
+- File processing is synchronous — large files block the server until complete
+- No persistent storage — uploaded files and results are held in memory and
+  lost when the server restarts
+- No authentication — the API is open on localhost, not suitable for
+  production deployment without adding auth middleware
+
+
+────────────────────────────────────────────────────────────────────────────────
+13. WHAT MAKES THIS PROJECT STAND OUT
+────────────────────────────────────────────────────────────────────────────────
+
+1. FULLY FREE & OFFLINE
+   No API costs, no subscriptions, no internet dependency after setup.
+   Runs entirely on the user's machine.
+
+2. VISUAL PIPELINE DESIGN
+   Non-technical users (PMs, analysts, support managers) can build and
+   modify AI workflows without writing code.
+
+3. PROMPT-DRIVEN CUSTOMIZATION
+   The same Decision agent produces completely different output formats
+   depending on what the PM writes in the Config tab — no code changes needed.
+
+4. PRODUCTION-LEVEL PATTERNS
+   - Separated instruction/schema/context (prevents prompt leakage)
+   - Confidence-tiered decision routing
+   - Self-healing with automatic retry on low confidence
+   - Rule + LLM hybrid for grounded, specific outputs
+
+5. BULK FILE PROCESSING
+   Process thousands of rows of customer data in one click and download
+   the enriched file — a feature that would cost significant money with
+   cloud AI APIs.
+
+6. INTERACTIVE CANVAS
+   Full zoom/pan support, resizable panels, real-time node status,
+   animated edges — professional-grade UI built with pure CSS and React.
+
+
+────────────────────────────────────────────────────────────────────────────────
+14. VIVA / PRESENTATION TALKING POINTS
+────────────────────────────────────────────────────────────────────────────────
+
+"FlowMind is a visual multi-agent AI orchestration platform that allows
+non-technical users to design and execute NLP pipelines through a drag-and-drop
+interface, powered entirely by free, locally-running HuggingFace models."
+
+"We implemented a confidence-based decision routing system where each
+classification result is assigned a tier — HIGH, MEDIUM, LOW, or UNCERTAIN —
+and the pipeline adapts its behavior accordingly, including automatic self-
+correction when confidence falls below the acceptable threshold."
+
+"We separated instruction prompts, output schemas, and contextual data into
+three distinct layers to prevent prompt leakage and ensure deterministic
+structured outputs — the same architectural pattern used in production LLM
+systems."
+
+"The decision engine uses a rule-LLM hybrid approach: keyword rules on actual
+user text produce specific, grounded actions, while the LLM classification
+provides the semantic understanding. This eliminates generic outputs like
+'Address the issue' and replaces them with real-world steps like 'Schedule a
+laptop diagnostic at an authorized service center'."
+
+"The bulk file processing feature allows organizations to run AI analysis on
+thousands of customer records in a single pipeline execution, adding enriched
+columns (sentiment, category, decision, summary) and exporting the results as
+CSV or Excel — all at zero API cost."
+
+================================================================================
+                              END OF DOCUMENTATION
+================================================================================
