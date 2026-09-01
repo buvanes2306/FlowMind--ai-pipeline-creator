@@ -11,14 +11,17 @@ A visual drag-and-drop platform for building multi-agent AI pipelines — no cod
 ### Prerequisites
 - Node.js 18+ and npm
 - Python 3.10+
-- An [Anthropic API key](https://console.anthropic.com/)
+- (Optional) GPU + CUDA for faster local model inference when using large transformer models
+
+> Note: This project runs using local HuggingFace transformer models by default. No cloud API keys are required to run the repository as provided.
 
 ---
 
-### 1. Clone / Extract the project
+### 1. Clone the project
 
 ```bash
-cd flowmind
+git clone https://github.com/buvanes2306/FlowMind--ai-pipeline-creator.git
+cd FlowMind--ai-pipeline-creator
 ```
 
 ---
@@ -35,15 +38,15 @@ source venv/bin/activate       # On Windows: venv\Scripts\activate
 # Install dependencies
 pip install -r requirements.txt
 
-# Set your API key
+# (Optional) copy .env.example to .env to customize ports
 cp .env.example .env
-# Edit .env and add your ANTHROPIC_API_KEY
+# .env.example notes that the backend uses local HuggingFace models by default
 
 # Start the backend
 uvicorn main:app --reload --port 8000
 ```
 
-The API will be running at: **http://localhost:8000**  
+The API will be running at: **http://localhost:8000**
 API docs at: **http://localhost:8000/docs**
 
 ---
@@ -58,11 +61,17 @@ cd frontend
 # Install dependencies
 npm install
 
+# If you prefer the frontend on port 3000, set the env var before running:
+# On macOS/Linux:
+#   export VITE_PORT=3000
+# On Windows (PowerShell):
+#   $env:VITE_PORT = 3000
+
 # Start the dev server
 npm run dev
 ```
 
-Open your browser at: **http://localhost:3000**
+Vite will print the dev URL (default is http://localhost:5173). If you set VITE_PORT=3000 (as shown above) the app will be available at http://localhost:3000.
 
 ---
 
@@ -70,35 +79,30 @@ Open your browser at: **http://localhost:3000**
 
 ### Building a Pipeline
 
-1. **Drag** agent blocks from the left sidebar onto the canvas
-2. **Connect** agents by dragging from the purple output port → teal input port
-3. **Configure** each agent by clicking it (edit the system prompt in the Config tab)
-4. **Enter** your input text in the right panel
-5. **Run** the pipeline with the ▶ Run Pipeline button
+1. Drag agent blocks from the left sidebar onto the canvas
+2. Connect agents by dragging from the purple output port → teal input port
+3. Configure each agent by clicking it (edit the system prompt in the Config tab)
+4. Enter your input text in the right panel or upload a CSV/Excel/JSON file
+5. Run the pipeline with the ▶ Run Pipeline button
 
 ### Presets
 
-Four ready-to-run pipelines are included:
-
-| Preset | Use Case |
-|--------|----------|
-| 💬 Feedback Analyzer | Customer review → Sentiment + Summary + Action |
-| 🔬 Research Pipeline | Article → Keywords + Summary + Report |
-| 💻 Code Review | Code snippet → Classification + Issues + Suggestions |
-| 📰 Fake News Detector | Article → Classification + Sentiment + Verdict |
+Four ready-to-run pipelines are included (see `frontend/src/data/presets.js`):
+- Feedback Analyzer — customer review → sentiment + summary + action
+- Research Pipeline — article → keywords + summary + report
+- Code Review — code snippet → classification + issues + suggestions
+- Fake News Detector — article → classification + sentiment + verdict
 
 ### Agent Types
 
-| Agent | Badge | Purpose |
-|-------|-------|---------|
-| Input | IN | Entry point — cleans raw input |
-| Preprocess | PRE | Normalizes text for NLP |
-| Sentiment | NLP | Detects emotion & confidence |
-| Summary | LLM | Condenses to key points |
-| Keywords | NLP | Extracts important topics |
-| Classifier | ML | Categorizes input text |
-| Decision | AI | Suggests next actions |
-| Output | OUT | Formats final report |
+- Input / IN — Entry point — cleans raw input
+- Preprocess / PRE — Normalizes text for NLP
+- Sentiment / NLP — Detects emotion & confidence (local HF model)
+- Summary / LLM — Condenses to key points
+- Keywords / NLP — Extracts important topics
+- Classifier / ML — Categorizes input text (zero-shot classifier)
+- Decision / AI — Suggests next actions using rule-based + prompt-guided logic
+- Output / OUT — Formats final report
 
 ---
 
@@ -109,47 +113,27 @@ flowmind/
 ├── frontend/               # React + Vite SPA
 │   ├── src/
 │   │   ├── App.jsx         # Root component & state
-│   │   ├── components/
-│   │   │   ├── TopBar.jsx      # Header with run/export controls
-│   │   │   ├── Sidebar.jsx     # Agent palette + presets
-│   │   │   ├── Canvas.jsx      # Drag-drop canvas + SVG edges
-│   │   │   ├── AgentNode.jsx   # Individual node component
-│   │   │   └── RightPanel.jsx  # Output/Config/Logs tabs
-│   │   ├── data/
-│   │   │   ├── agents.js       # Agent type definitions + prompts
-│   │   │   └── presets.js      # Preset pipelines + sample text
-│   │   └── index.css           # Dark theme styles
-│   ├── index.html
+│   │   ├── components/     # UI components (TopBar, Sidebar, Canvas, AgentNode, RightPanel)
+│   │   ├── data/           # agents.js (prompts) and presets.js (example flows)
+│   │   └── index.css       # Theme styles
 │   ├── package.json
 │   └── vite.config.js
 │
 ├── backend/                # Python FastAPI server
-│   ├── main.py             # API endpoints
+│   ├── main.py             # API endpoints, pipeline execution, model loading
 │   ├── requirements.txt
 │   └── .env.example
 │
 └── README.md
 ```
 
-### Tech Stack
+### How it fits together
+The frontend builds a JSON pipeline (nodes + edges) and calls backend endpoints (`/api/run-agent`, `/api/run-pipeline`, `/api/run-pipeline-file`, `/api/agent-types`). The backend loads HuggingFace `transformers` pipelines (sentiment and zero-shot classification by default), processes uploaded files with pandas, runs each node in topological order, and produces new DataFrame columns and downloadable results.
 
-**Frontend:**
-- React 18 (hooks, no external state library)
-- Vite (fast dev server + bundler)
-- SVG for edge rendering
-- Custom drag-and-drop (no library dependencies)
-
-**Backend:**
-- FastAPI (async Python API)
-- Anthropic SDK (claude-sonnet-4)
-- Pydantic (request validation)
-- Uvicorn (ASGI server)
-
-**AI Layer:**
-- Claude claude-sonnet-4-20250514
-- Sequential pipeline execution (topological sort)
-- Per-agent system prompts
-- Context passing between agents
+## How to run it (summary)
+1. Start backend (see steps above) — default: http://localhost:8000
+2. Start frontend (see steps above) — Vite dev server (port printed by Vite or set VITE_PORT)
+3. Open the frontend and use the UI to design and run pipelines or upload files to `POST /api/upload-file` then `POST /api/run-pipeline-file`.
 
 ---
 
@@ -157,53 +141,31 @@ flowmind/
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | `/` | Health check |
-| GET | `/health` | Status |
-| POST | `/api/run-agent` | Run a single agent |
-| POST | `/api/run-pipeline` | Run full pipeline |
-| GET | `/api/agent-types` | List agent definitions |
+| GET    | `/`                 | Health check |
+| GET    | `/health`           | Status |
+| POST   | `/api/upload-file`  | Upload CSV / Excel / JSON for batch processing |
+| POST   | `/api/run-agent`    | Run a single agent on plain text |
+| POST   | `/api/run-pipeline` | Run a pipeline on a single text input |
+| POST   | `/api/run-pipeline-file` | Run a pipeline across an uploaded file |
+| GET    | `/api/agent-types`  | List agent definitions |
 
-### Run Agent Request
-```json
-{
-  "prompt": "System prompt for this agent...",
-  "context": "Output from previous agent",
-  "original_input": "The user's original text",
-  "max_tokens": 400,
-  "temperature": 0.4
-}
-```
+---
+
+## AI / Models and Notes
+- Default local models used in `backend/main.py`:
+  - Sentiment: `distilbert-base-uncased-finetuned-sst-2-english` (HuggingFace pipeline)
+  - Zero-shot classification: `facebook/bart-large-mnli` (HuggingFace pipeline)
+- The backend implements a mix of model-based and rule-based logic (classification with "self-heal" fallback, intent-based field inference, and a rule/action map for decision outputs).
+
+Optional: Anthropic / Claude
+- The README previously referenced Anthropic/Claude. That is not required to run this repository. If you want to run the frontend/backend against an Anthropic cloud model instead of local HuggingFace models, you'll need to modify `backend/main.py` to call the Anthropic SDK and provide `ANTHROPIC_API_KEY` in an env file — this integration is not included by default.
 
 ---
 
 ## 🔧 Advanced Features
-
-### Customizing Agent Prompts
-Click any node on the canvas → switch to the **Config** tab → edit the system prompt.  
-Prompts support:
-- Structured JSON output (for sentiment/keyword agents)
-- Custom output formats
-- Any instruction you'd give Claude
-
-### Exporting Pipelines
-Click **↑ Export** to save your pipeline as a `.flow.json` file you can re-import later.
-
-### Adjusting Model Settings
-In the Config tab, you can tune:
-- **Max tokens** per agent (100–1000)
-- **Temperature** (0.0 = deterministic, 1.0 = creative)
-- **Execution mode** (sequential / parallel)
-
----
-
-## 🧠 AI/ML Concepts Demonstrated
-
-- **LLM Pipelines** — chaining multiple Claude calls
-- **Prompt Engineering** — custom system prompts per agent
-- **NLP** — sentiment analysis, keyword extraction, classification
-- **Agent Frameworks** — autonomous agents passing context
-- **Workflow Orchestration** — topological sort execution order
-- **Structured Outputs** — JSON-formatted agent responses
+- Customize agent prompts in `frontend/src/data/agents.js` — prompts drive how each agent formats output.
+- Export / Import pipeline flows via `.flow.json` (Export button in UI).
+- Tunable model settings per-node: max tokens, temperature, and execution mode (sequential / parallel).
 
 ---
 
@@ -213,7 +175,7 @@ Input: *"Package hasn't arrived after 7 days, customer service didn't help"*
 
 ```
 Input Agent:      Package not arrived 7 days. CS unhelpful.
-Sentiment Agent:  {"sentiment":"Negative","confidence":94,"emotions":["frustrated","disappointed"]}
+Sentiment Agent:  {"sentiment":"Negative","confidence":94}
 Summary Agent:    Customer experienced delayed delivery (7 days) with unresponsive support.
 Decision Agent:   ACTION: Escalate to logistics + offer 20% discount
                   REASON: High frustration, dual failure points
@@ -225,6 +187,3 @@ Decision Agent:   ACTION: Escalate to logistics + offer 20% discount
 ## 📄 License
 
 MIT License — free to use, modify, and distribute.
-
-Built as an AI/ML portfolio project demonstrating multi-agent LLM orchestration.
-"# FlowMind--ai-pipeline-creator" 
